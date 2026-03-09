@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Management Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+    <style>
+        body { margin: 0; background: #000; color: #fff; font-family: sans-serif; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <!-- Polyfill for Lucide React -->
+    <script>
+        // Fake Lucide React implementation using Lucide core
+        window.LucideReact = {};
+        const icons = [
+            'Copy', 'ExternalLink', 'TrendingUp', 'Zap', 'Target', 'AlertTriangle', 
+            'CheckCircle', 'QrCode', 'User', 'LogOut', 'Edit', 'ToggleLeft', 
+            'ToggleRight', 'Clock', 'Eye', 'X', 'Check'
+        ];
+        icons.forEach(icon => {
+            window.LucideReact[icon] = (props) => {
+                const svgProps = {
+                    ...props,
+                    className: `lucide lucide-${icon.toLowerCase()} ${props.className || ''}`.trim(),
+                    'data-lucide': icon.toLowerCase(),
+                    style: props.style
+                };
+                return React.createElement('i', svgProps);
+            };
+        });
+        
+        // Initialize lucide
+        setTimeout(() => lucide.createIcons(), 2000);
+        setInterval(() => lucide.createIcons(), 2000);
+    </script>
+    <script type="text/babel" src="App.jsx"></script>
+</body>
+</html>
